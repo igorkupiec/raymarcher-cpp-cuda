@@ -1,0 +1,41 @@
+#include "renderer.hpp"
+#include "scene.hpp"
+
+float Renderer::march(Vec3 origin, Vec3 dir) const{
+	float depth = 0.f;
+	for(int i = 0; i < maxSteps; ++i){
+		float dist = sceneSDF(origin + depth*dir);
+		if(dist < epsilon){
+			return depth;
+		}
+		depth += dist;
+		if(depth >= maxDist){
+			return maxDist;
+		}
+	}
+	return maxDist;
+			
+}
+
+Vec3 Renderer::normal(Vec3 p) const{
+	return normalize(Vec3(
+				sceneSDF(Vec3(p.x + epsilon, p.y, p.z)) -sceneSDF(Vec3(p.x - epsilon, p.y, p.z)),
+				sceneSDF(Vec3(p.x, p.y + epsilon, p.z)) - sceneSDF(Vec3(p.x, p.y - epsilon, p.z)),
+				sceneSDF(Vec3(p.x, p.y, p.z + epsilon)) - sceneSDF(Vec3(p.x, p.y, p.z - epsilon))
+			     ));
+}
+
+void Renderer::render(Image& img, const Camera& cam) const{
+	int w = img.width(), h = img.height();
+	float ratio = static_cast<float>(w)/h;
+	for(int j = 0; j < h; ++j){
+		for(int i = 0; i < w; ++i){
+			float u = ((i + 0.5f)/w * 2 - 1) * ratio;
+			float v = ((j + 0.5f)/h * 2 - 1);
+			Vec3 dir = cam.rayDirection(u, v);
+		   	float t = march(cam.position, dir);	   
+			Vec3 col = (t < maxDist) ? Vec3(1.f) : Vec3(0.f);
+			img.setPixel(i, j, col);
+		}
+	}
+}
