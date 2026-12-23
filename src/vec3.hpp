@@ -24,4 +24,49 @@ struct Vec3{
 
 };
 
+inline Vec3 operator+(Vec3 a, Vec3 b){
+	a += b;
+	return a;
+}
+
+inline Vec3 operator-(Vec3 a, Vec3 b){
+	a-=b;
+	return a;
+}
+
+inline Vec3 operator*(Vec3 a, float b){
+	a.x *= b;
+	a.y *= b;
+	a.z *= b;
+	return a;
+}
+
+inline Vec3 operator*(float b, Vec3 a){
+	return a*b;
+}
+
+inline Vec3 operator*(Vec3 a, Vec3 b){
+	a.x *= b.x; a.y *= b.y; a.z *= b.z;
+	return a;
+}
+
+inline Vec3 operator/(Vec3 a, float b){
+	a.x /= b;
+	a.y /= b;
+	a.z /= b;
+	return a;
+}
+
+inline float dot(Vec3 a, Vec3 b){
+	float res = (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
+	return res;
+}
+
+inline float length(Vec3 a){ return std::sqrt(dot(a, a)); }
+
+inline Vec3 normalize(Vec3 a){ 
+	float A = length(a);
+	if(A==0.f){ return Vec3(0.f); }
+	return a/A;
+}
 
