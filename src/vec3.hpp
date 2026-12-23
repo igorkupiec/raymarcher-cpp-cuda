@@ -1,4 +1,5 @@
 #pragma once
+#include <ostream>
 #include <cmath>
 
 struct Vec3{
@@ -55,6 +56,10 @@ inline Vec3 operator/(Vec3 a, float b){
 	a.y /= b;
 	a.z /= b;
 	return a;
+}
+
+inline std::ostream& operator<<(std::ostream& os, const Vec3& a){
+	return os << '(' << a.x << ", " << a.y << ", " << a.z << ')';
 }
 
 inline float dot(Vec3 a, Vec3 b){
