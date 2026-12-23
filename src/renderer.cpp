@@ -33,8 +33,14 @@ void Renderer::render(Image& img, const Camera& cam) const{
 			float u = ((i + 0.5f)/w * 2 - 1) * ratio;
 			float v = ((j + 0.5f)/h * 2 - 1);
 			Vec3 dir = cam.rayDirection(u, v);
-		   	float t = march(cam.position, dir);	   
-			Vec3 col = (t < maxDist) ? Vec3(1.f) : Vec3(0.f);
+		   	float t = march(cam.position, dir);
+			Vec3 col;
+			if(t < maxDist){
+				col = normal(cam.position + t*dir)*0.5f + Vec3(0.5f);
+			}
+			else{
+				col = Vec3(0.f);
+			}
 			img.setPixel(i, j, col);
 		}
 	}
