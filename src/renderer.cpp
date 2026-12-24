@@ -15,7 +15,7 @@ float Renderer::march(Vec3 origin, Vec3 dir) const{
 		}
 	}
 	return maxDist;
-			
+
 }
 
 Vec3 Renderer::normal(Vec3 p) const{
@@ -28,25 +28,9 @@ Vec3 Renderer::normal(Vec3 p) const{
 
 void Renderer::render(Image& img, const Camera& cam) const{
 	int w = img.width(), h = img.height();
-	float ratio = static_cast<float>(w)/h;
 	for(int j = 0; j < h; ++j){
 		for(int i = 0; i < w; ++i){
-			float u = ((i + 0.5f)/w * 2 - 1) * ratio;
-			float v = ((j + 0.5f)/h * 2 - 1);
-			
-			Vec3 dir = cam.rayDirection(u, v);
-		   	float t = march(cam.position, dir);
-			
-			Vec3 col;
-			if(t < maxDist){
-				Vec3 hit = (cam.position + t*dir);
-				Vec3 norm = normal(hit);
-				col = shade(hit, norm);
-			}
-			else{
-				col = Vec3(0.f);
-			}
-			img.setPixel(i, j, col);
+			img.setPixel(i, j, pixelColor(i, j, w, h, cam));
 		}
 	}
 }
@@ -58,4 +42,23 @@ Vec3 Renderer::shade(Vec3 hit, Vec3 norm) const{
 	return col;
 }
 
+Vec3 Renderer::pixelColor(int i, int j, int w, int h, const Camera& cam) const{
 
+	float ratio = static_cast<float>(w)/h;
+	float u = ((i + 0.5f)/w * 2 - 1) * ratio;
+	float v = ((j + 0.5f)/h * 2 - 1);
+
+	Vec3 dir = cam.rayDirection(u, v);
+	float t = march(cam.position, dir);
+
+	Vec3 col;
+	if(t < maxDist){
+		Vec3 hit = (cam.position + t*dir);
+		Vec3 norm = normal(hit);
+		col = shade(hit, norm);
+	}
+	else{
+		col = Vec3(0.f);
+	}
+	return col;
+}

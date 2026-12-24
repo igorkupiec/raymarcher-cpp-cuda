@@ -11,6 +11,7 @@ class Renderer{
 		Vec3 normal(Vec3 p) const;
 		Vec3 shade(Vec3 hit, Vec3 norm) const;
 		Vec3 lightPos = Vec3(2.f, 2.f, 4.f);
+		Vec3 pixelColor(int i, int j, int w, int h, const Camera& cam) const;
 	public:
 		void render(Image& img, const Camera& cam) const;
 };
