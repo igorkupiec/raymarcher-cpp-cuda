@@ -13,5 +13,6 @@ class Renderer{
 		Vec3 lightPos = Vec3(2.f, 2.f, 4.f);
 		Vec3 pixelColor(int i, int j, int w, int h, const Camera& cam) const;
 	public:
-		void render(Image& img, const Camera& cam) const;
+		void renderSingle(Image& img, const Camera& cam) const;
+		void renderThreads(Image& img, const Camera& cam, int numThreads) const;
 };

@@ -1,7 +1,8 @@
 #include "renderer.hpp"
 #include "scene.hpp"
 #include <algorithm>
-
+#include <thread>
+#include <vector>
 float Renderer::march(Vec3 origin, Vec3 dir) const{
 	float depth = 0.f;
 	for(int i = 0; i < maxSteps; ++i){
@@ -24,15 +25,6 @@ Vec3 Renderer::normal(Vec3 p) const{
 				sceneSDF(Vec3(p.x, p.y + epsilon, p.z)) - sceneSDF(Vec3(p.x, p.y - epsilon, p.z)),
 				sceneSDF(Vec3(p.x, p.y, p.z + epsilon)) - sceneSDF(Vec3(p.x, p.y, p.z - epsilon))
 			     ));
-}
-
-void Renderer::render(Image& img, const Camera& cam) const{
-	int w = img.width(), h = img.height();
-	for(int j = 0; j < h; ++j){
-		for(int i = 0; i < w; ++i){
-			img.setPixel(i, j, pixelColor(i, j, w, h, cam));
-		}
-	}
 }
 
 Vec3 Renderer::shade(Vec3 hit, Vec3 norm) const{
@@ -61,4 +53,18 @@ Vec3 Renderer::pixelColor(int i, int j, int w, int h, const Camera& cam) const{
 		col = Vec3(0.f);
 	}
 	return col;
+}
+
+void Renderer::renderSingle(Image& img, const Camera& cam) const{
+	int w = img.width(), h = img.height();
+	for(int j = 0; j < h; ++j){
+		for(int i = 0; i < w; ++i){
+			img.setPixel(i, j, pixelColor(i, j, w, h, cam));
+		}
+	}
+}
+
+void Renderer::renderThreads(Image& img, const Camera& cam, int numThreads) const{
+	
+
 }
