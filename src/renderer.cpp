@@ -1,5 +1,6 @@
 #include "renderer.hpp"
 #include "scene.hpp"
+#include <algorithm>
 
 float Renderer::march(Vec3 origin, Vec3 dir) const{
 	float depth = 0.f;
@@ -32,11 +33,15 @@ void Renderer::render(Image& img, const Camera& cam) const{
 		for(int i = 0; i < w; ++i){
 			float u = ((i + 0.5f)/w * 2 - 1) * ratio;
 			float v = ((j + 0.5f)/h * 2 - 1);
+			
 			Vec3 dir = cam.rayDirection(u, v);
 		   	float t = march(cam.position, dir);
+			
 			Vec3 col;
 			if(t < maxDist){
-				col = normal(cam.position + t*dir)*0.5f + Vec3(0.5f);
+				Vec3 hit = (cam.position + t*dir);
+				Vec3 norm = normal(hit);
+				col = shade(hit, norm);
 			}
 			else{
 				col = Vec3(0.f);
@@ -45,3 +50,12 @@ void Renderer::render(Image& img, const Camera& cam) const{
 		}
 	}
 }
+
+Vec3 Renderer::shade(Vec3 hit, Vec3 norm) const{
+	Vec3 dir = normalize(lightPos - hit);
+	float brightness = std::max(dot(norm, dir), 0.f);
+	Vec3 col = Vec3(1.f, 0.7f, 0.2f)*brightness;	
+	return col;
+}
+
+

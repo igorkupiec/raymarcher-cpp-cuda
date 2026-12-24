@@ -9,7 +9,8 @@ class Renderer{
 		float epsilon=1e-4f, maxDist=255.f;
 		float march(Vec3 origin, Vec3 dir) const;
 		Vec3 normal(Vec3 p) const;
-		float shade() const;
+		Vec3 shade(Vec3 hit, Vec3 norm) const;
+		Vec3 lightPos = Vec3(2.f, 2.f, 4.f);
 	public:
 		void render(Image& img, const Camera& cam) const;
 };
