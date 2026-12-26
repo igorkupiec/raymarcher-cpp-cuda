@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(raymarcher LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 if(NOT CMAKE_BUILD_TYPE)
@@ -16,3 +16,6 @@ add_executable(raymarcher
 )
 
 target_compile_options(raymarcher PRIVATE -Wall -Wextra -Wpedantic)
+
+find_package(Threads REQUIRED)
+target_link_libraries(raymarcher PRIVATE Threads::Threads)

@@ -3,6 +3,7 @@
 #include "renderer.hpp"
 #include <iostream>
 #include <string>
+#include <thread>
 int main(int argc, char* argv[]){
 	if(argc < 2){
 		std::cerr<<"Missing arguments => ./raymarcher <single | threads | omp>\n";
@@ -17,6 +18,12 @@ int main(int argc, char* argv[]){
 
 	if(mode == "single"){
 		renderer.renderSingle(img, cam);
+	}
+	else if(mode == "threads"){
+		int numThreads = static_cast<int>(std::thread::hardware_concurrency());
+		if(argc >= 3) { numThreads = std::stoi(argv[2]); }
+		numThreads = (numThreads < 1) ? 1 : numThreads;
+		renderer.renderThreads(img, cam, numThreads);
 	}
 	else{
 		std::cerr<<"Wrong arguments\n";

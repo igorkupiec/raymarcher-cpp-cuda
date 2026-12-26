@@ -65,6 +65,23 @@ void Renderer::renderSingle(Image& img, const Camera& cam) const{
 }
 
 void Renderer::renderThreads(Image& img, const Camera& cam, int numThreads) const{
+	int w = img.width(), h = img.height();
 	
+	numThreads = (numThreads < 1) ? 1 : numThreads;
 
+	int bandHeight = (h + numThreads - 1)/numThreads;
+	std::vector<std::jthread> threads;
+	threads.reserve(numThreads);
+	
+	for(int t = 0; t < numThreads; ++t){
+		int start = t * bandHeight, end = std::min(start + bandHeight, h);
+
+		threads.emplace_back([this, start, end, w, h, &img, &cam](){
+				for(int j = start; j < end; ++j){
+				for(int i = 0; i < w; ++i){
+				img.setPixel(i, j, pixelColor(i, j, w, h, cam));
+				}
+				}
+		});
+	}
 }
